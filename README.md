@@ -1,16 +1,33 @@
-# SQL Injection Lab & Prevention
+# Web Security & Hacking Lab (OWASP Top 10)
 
-## Overview
-A hands-on laboratory demonstrating the dangers of SQL Injection (SQLi) and how to implement secure coding practices.
+## 🛡️ Overview
+This repository is a hands-on laboratory for exploring, exploiting, and securing common web vulnerabilities as defined by the OWASP Top 10. It demonstrates both the attack vectors and the defensive implementations.
 
-## Components
-* **vulnerable_app.py:** A mock login system vulnerable to string-interpolation SQLi.
-* **sql_scanner.py:** A basic automation script to test for SQLi payloads.
-* **Secure Implementation:** Demonstrates the use of Parameterized Queries (Prepared Statements) to mitigate the risk.
+## 🧪 Labs Included
 
-## How to test the vulnerability
-Run `python3 vulnerable_app.py` and enter the following payload as the username:
-`' OR '1'='1`
+### 1. SQL Injection (SQLi)
+* **Vulnerability:** String interpolation in SQL queries.
+* **Exploit:** Using `' OR '1'='1` to bypass authentication.
+* **Defense:** Implementation of **Parameterized Queries** (Prepared Statements) using `sqlite3`.
+* **File:** `vulnerable_app.py`
 
-## How it was fixed
-The code was updated to use placeholders (`?`) instead of f-strings, ensuring that user input is never executed as code.
+### 2. Cross-Site Scripting (XSS)
+* **Vulnerability:** Unsanitized user input reflected in HTML.
+* **Exploit:** Injecting `<script>alert('Hacked')</script>` into the page.
+* **Defense:** Implementation of **Output Encoding/Escaping** using Python's `html` library.
+* **File:** `vulnerable_xss.py`
+
+## 🚀 How to Run & Test
+
+### Testing SQLi:
+1. Run `python3 vulnerable_app.py`.
+2. Input: `' OR '1'='1`.
+3. Observe how the secure implementation blocks the bypass.
+
+### Testing XSS:
+1. Run `python3 vulnerable_xss.py`.
+2. Input: `<script>alert('XSS')</script>`.
+3. Observe the difference between the **Vulnerable Output** (script is active) and **Secure Output** (script is escaped).
+
+---
+*Created as part of my Cybersecurity and Python Development studies.*
